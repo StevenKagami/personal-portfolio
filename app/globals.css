@@ -122,6 +122,16 @@ body {
   color: var(--m-graphite);
 }
 
+.stack-pill {
+  background-color: var(--m-tint);
+  border-color: var(--m-rule-strong);
+  color: var(--m-ink);
+  transition:
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    color 180ms var(--ease-out);
+}
+
 .monograph button {
   cursor: pointer;
 }

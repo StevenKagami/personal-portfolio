@@ -21,6 +21,7 @@ export interface Publication {
   abstract: string;
   bibtex: string;
   pdfUrl?: string;
+  pdfLabel?: string;
   pdfToastMessage: string;
 }
 
@@ -32,20 +33,23 @@ export interface ExperienceItem {
   highlights?: string[];
 }
 
-export interface CredentialItem {
+export interface EducationItem {
   period: string;
-  title: string;
-  subtitle: string;
+  degree: string;
+  institution: string;
+  details?: string;
 }
 
-export interface TechSkill {
-  name: string;
-  primary?: boolean;
+export interface CredentialItem {
+  title: string;
+  issuer: string;
+  period?: string;
+  url?: string;
 }
 
 export interface TechStackGroup {
   category: string;
-  items: TechSkill[];
+  items: string[];
 }
 
 export interface FooterNavItem {
@@ -76,6 +80,7 @@ export interface PortfolioConfig {
   };
   publications: Publication[];
   experience: ExperienceItem[];
+  education: EducationItem[];
   credentials: CredentialItem[];
   technicalStack: TechStackGroup[];
   footer: {
@@ -88,21 +93,21 @@ export interface PortfolioConfig {
 
 export const portfolioConfig: PortfolioConfig = {
   meta: {
-    title: "Reza Pratama — Senior Software Engineer & Research Scientist",
+    title: "Steven Jorgensen — Software Engineer",
     description:
-      "Senior Software Engineer & Research Scientist building high-throughput distributed systems and reliable AI infrastructure.",
+      "Software Engineer based in Jakarta, Indonesia specializing in full-stack development, system architecture, and applied machine learning.",
   },
   profile: {
-    shortName: "R. Pratama",
-    fullName: "Reza Pratama",
-    initials: "RP",
-    role: "Senior Software Engineer & Research Scientist",
+    shortName: "S. Jorgensen",
+    fullName: "Steven Jorgensen",
+    initials: "SJ",
+    role: "Software Engineer",
     location: "Jakarta, Indonesia",
-    email: "reza@pratama.dev",
-    bio: "I build high-throughput distributed systems and conduct applied research in reliable AI infrastructure. Over seven years writing Rust, Python, and Go, my work has focused on engineering from first principles and turning stubborn production bottlenecks into measured systems research.",
+    email: "stevenjorgensen10@yahoo.com",
+    bio: "Software Engineer with a Computer Science foundation in software engineering and machine learning. Experienced in full-stack development and system architecture, delivering clean, scalable, and maintainable web applications with TypeScript, Python, Node.js, and PostgreSQL.",
     cv: {
       label: "CV (PDF)",
-      // Set href (e.g. "/cv.pdf") to trigger a real file download/open
+      // Place your CV PDF in /public/cv.pdf and set href: "/cv.pdf"
       href: undefined,
       toastMessage: "Downloading CV (PDF)",
     },
@@ -110,18 +115,21 @@ export const portfolioConfig: PortfolioConfig = {
       {
         label: "GitHub",
         icon: "github",
+        // Add your GitHub profile URL here
         href: undefined,
         toastMessage: "Opening GitHub",
       },
       {
         label: "Scholar",
         icon: "scholar",
+        // Add your Google Scholar profile URL here
         href: undefined,
         toastMessage: "Opening Google Scholar",
       },
       {
         label: "LinkedIn",
         icon: "linkedin",
+        // Add your LinkedIn profile URL here
         href: undefined,
         toastMessage: "Opening LinkedIn",
       },
@@ -129,209 +137,123 @@ export const portfolioConfig: PortfolioConfig = {
     frontMatter: [
       {
         label: "Specialization",
-        value: "Distributed systems, inference serving, execution sandboxes",
+        value: "Full-stack development, system architecture, applied ML",
       },
       {
         label: "Core languages",
-        value: "Rust, Python, Go, TypeScript",
+        value: "TypeScript, Python, C++, C, Java",
       },
       {
-        label: "Recent venues",
-        value: "MLSys 2026 (preprint), NeurIPS Workshop 2025, ACM SOSP 2024",
+        label: "Published venue",
+        value: "Procedia Computer Science, Vol. 245 (2024)",
       },
     ],
   },
   publications: [
     {
-      id: "pratama2026latency",
+      id: "raien2024car",
       title:
-        "Latency-Bounded Routing for Heterogeneous LLM Inference Clusters",
-      venue: "MLSys 2026 (Preprint)",
-      authors: "Reza Pratama, D. Kusuma, R. Tan",
+        "Object Detection Algorithms for Car Tracking with Euclidean Distance Tracking and YOLO",
+      venue: "Procedia Computer Science, Vol. 245 (2024)",
+      authors: "R. Raien, A. Renaldi, S. F. Steven, S. Achmad, R. Sutoyo",
       summary:
-        "Models multi-provider inference routing as constrained online scheduling, reducing p99 time-to-first-token by 38% with under 1.2 ms proxy overhead.",
+        "Pairs YOLO object detection with Euclidean distance centroid tracking for real-time vehicle detection, trajectory tracking, and traffic density analysis across video frames.",
       abstract:
-        "Enterprise AI gateways multiplex traffic across inference endpoints with shifting queue depths and mixed quantization tiers. We introduce a Lyapunov-guided scheduler in Rust that tracks empirical token latency distributions and provably bounds p99 SLO violations without triggering retry amplification.",
-      bibtex: `@inproceedings{pratama2026latency,
-  title     = {Latency-Bounded Routing for Heterogeneous LLM Inference Clusters},
-  author    = {Pratama, Reza and Kusuma, D. and Tan, R.},
-  booktitle = {Proceedings of Machine Learning and Systems (MLSys)},
-  year      = {2026}
+        "Published in Procedia Computer Science (Vol. 245, pp. 627–636) for ICCSCI 2024. Implements an automated computer vision pipeline combining YOLO vehicle detection with Euclidean distance tracking across consecutive video frames to maintain consistent vehicle identities and support real-time traffic flow monitoring.",
+      bibtex: `@article{raien2024car,
+  title   = {Object detection algorithms for car tracking with Euclidean distance tracking and YOLO},
+  author  = {Raien, R. and Renaldi, A. and Steven, S. F. and Achmad, S. and Sutoyo, R.},
+  journal = {Procedia Computer Science},
+  volume  = {245},
+  pages   = {627--636},
+  year    = {2024},
+  doi     = {10.1016/j.procs.2024.10.289}
 }`,
-      pdfUrl: undefined,
-      pdfToastMessage: "Opening preprint PDF",
-    },
-    {
-      id: "pratama2025capability",
-      title:
-        "Capability-Typed Execution Sandboxes for Autonomous Code-Editing Agents",
-      venue: "NeurIPS Workshop 2025",
-      authors: "Reza Pratama, S. Wijaya",
-      summary:
-        "Defines a compact capability-checked intermediate representation between model tool calls and the host OS, cutting agent execution failures by 61%.",
-      abstract:
-        "Autonomous coding agents frequently fail due to partial filesystem mutation, malformed shell arguments, and unintended privilege escalation. Placing a typed capability IR between tool emission and host execution enables static dry-run validation and transactional rollback with negligible latency.",
-      bibtex: `@inproceedings{pratama2025capability,
-  title     = {Capability-Typed Execution Sandboxes for Autonomous Code-Editing Agents},
-  author    = {Pratama, Reza and Wijaya, S.},
-  booktitle = {NeurIPS Workshop on Foundation Model Agents},
-  year      = {2025}
-}`,
-      pdfUrl: undefined,
-      pdfToastMessage: "Opening workshop PDF",
-    },
-    {
-      id: "chen2024compaction",
-      title:
-        "Lock-Free Span Compaction for High-Throughput Distributed Tracing",
-      venue: "ACM SOSP Poster 2024",
-      authors: "L. Chen, Reza Pratama, H. Santoso",
-      summary:
-        "Sustains 1.8M spans/sec per core using cache-aligned per-core ring buffers and AVX2 delta encoding, halving cross-region telemetry egress.",
-      abstract:
-        "At high request rates, serializing trace spans competes directly with application compute. Aligning span dictionaries to cache lines with lock-free per-core rings lowers tail collector memory by 54% under bursty production load.",
-      bibtex: `@inproceedings{chen2024compaction,
-  title     = {Lock-Free Span Compaction for High-Throughput Distributed Tracing},
-  author    = {Chen, L. and Pratama, Reza and Santoso, H.},
-  booktitle = {ACM SOSP Poster Session},
-  year      = {2024}
-}`,
-      pdfUrl: undefined,
-      pdfToastMessage: "Opening poster PDF",
+      pdfUrl: "https://doi.org/10.1016/j.procs.2024.10.289",
+      pdfLabel: "DOI",
+      pdfToastMessage: "Opening Procedia Computer Science (DOI)",
     },
   ],
   experience: [
     {
-      role: "Senior Software Engineer & Applied Researcher",
-      organization: "Tridorian (Singapore)",
-      period: "Jun 2025 — Present",
-      current: true,
-      highlights: [
-        "Built a Rust AI gateway and document extraction engine handling multi-format retrieval, latency-aware provider routing, and automatic Vertex AI / Gemini fallback.",
-        "Turned production tail-latency telemetry into a publishable online scheduling heuristic, cutting p99 latency by 38% and inference spend by 27%.",
-      ],
-    },
-    {
-      role: "Senior Backend & ML Systems Engineer",
-      organization: "eFishery (Indonesia)",
-      period: "Jun 2021 — Feb 2025",
-      highlights: [
-        "Led architecture and delivery for an AI/ML engineering group while staying hands-on in distributed backend design, Rust/Go services, and production observability.",
-        "Shipped a satellite-imagery pond mapping pipeline covering 18,000+ aquaculture sites remotely, eliminating manual field verification bottlenecks.",
-      ],
-    },
-    {
-      role: "Backend Engineer",
-      organization: "Vision+ (Indonesia)",
-      period: "Sep 2020 — Jun 2021",
-      highlights: [
-        "Built low-latency streaming catalog and personalization APIs serving 2M+ monthly active users with end-to-end distributed tracing.",
-      ],
-    },
-    {
-      role: "Python Engineer",
-      organization: "PT. Daya Gagas Indonesia (Indonesia)",
-      period: "Feb 2020 — Jun 2020",
-    },
-    {
       role: "Software Engineer",
-      organization: "7Langit (Indonesia)",
-      period: "Oct 2019 — Nov 2019",
+      organization: "NTT Data (Jakarta, Indonesia)",
+      period: "Feb 2026 — Present",
+      current: true,
+      // Add project highlights here as your work at NTT Data progresses
+    },
+    {
+      role: "Full-Stack Developer Intern",
+      organization: "Pro Sistimika Automasi (PROSIA), Indonesia",
+      period: "Feb 2024 — Feb 2025",
+      highlights: [
+        "Developed and maintained responsive React.js frontend interfaces and Node.js backend RESTful APIs in coordination with system analysts, developers, and stakeholders.",
+        "Managed and optimized PostgreSQL databases across schema design, queries, and indexing, and implemented data synchronization and migration between the legacy system and E-SKA V2.",
+        "Conducted unit and integration testing, debugging, and ongoing application monitoring to maintain system reliability and performance.",
+      ],
+    },
+  ],
+  education: [
+    {
+      period: "2021 – 2025",
+      degree: "B.Sc. in Computer Science",
+      institution:
+        "Binus University, Jakarta — Software Engineering & Machine Learning",
+      details:
+        "Coursework: Data Structures & Algorithms, Operating Systems, Artificial Intelligence, Software Architecture.",
     },
   ],
   credentials: [
     {
-      period: "2021 – 2023",
-      title: "M.Sc. in Computer Science (Systems & Machine Learning)",
-      subtitle:
-        "Institut Teknologi Bandung — Thesis on adaptive scheduling for latency-sensitive inference pipelines",
+      title: "Foundational C# with Microsoft",
+      issuer: "FreeCodeCamp",
     },
     {
-      period: "2025 – 2027",
-      title: "Professional Cloud Developer",
-      subtitle: "Google Cloud — Issued Nov 2025, Credential ID 8dd52fe6a1",
+      title: "Legacy JavaScript Algorithms and Data Structures",
+      issuer: "FreeCodeCamp",
     },
     {
-      period: "2024 – Present",
-      title: "Workshop Program Reviewer",
-      subtitle:
-        "MLSys and NeurIPS Workshops on Systems for ML and Reliable Agents",
+      title: "Problem Solving (Intermediate)",
+      issuer: "HackerRank",
+    },
+    {
+      title: "JavaScript (Intermediate)",
+      issuer: "HackerRank",
     },
   ],
   technicalStack: [
     {
       category: "Languages",
-      items: [
-        { name: "Rust", primary: true },
-        { name: "Python", primary: true },
-        { name: "Go", primary: true },
-        { name: "TypeScript", primary: true },
-        { name: "C++" },
-        { name: "SQL" },
-      ],
+      items: ["TypeScript", "Python", "C++", "C", "Java", "LaTeX"],
     },
     {
-      category: "Systems",
-      items: [
-        { name: "Tokio" },
-        { name: "Axum" },
-        { name: "FastAPI" },
-        { name: "gRPC" },
-        { name: "Apache Arrow" },
-        { name: "io_uring" },
-      ],
+      category: "Frameworks",
+      items: ["React.js", "Next.js", "Node.js", "NestJS", "FastAPI"],
     },
     {
       category: "Data & Queues",
-      items: [
-        { name: "PostgreSQL" },
-        { name: "DuckDB" },
-        { name: "BigQuery" },
-        { name: "Redis" },
-        { name: "Kafka" },
-        { name: "RabbitMQ" },
-      ],
+      items: ["PostgreSQL", "MySQL", "Redis", "RabbitMQ"],
     },
     {
-      category: "Cloud & Infra",
-      items: [
-        { name: "GCP" },
-        { name: "Docker" },
-        { name: "Kubernetes" },
-        { name: "CI/CD" },
-      ],
+      category: "Infra & Tooling",
+      items: ["Docker", "Kubernetes", "CI/CD", "Git"],
     },
     {
-      category: "Observability",
-      items: [
-        { name: "OpenTelemetry" },
-        { name: "Jaeger" },
-        { name: "Grafana" },
-        { name: "Prometheus" },
-      ],
-    },
-    {
-      category: "AI & Research",
-      items: [
-        { name: "PyTorch" },
-        { name: "vLLM" },
-        { name: "Vertex AI" },
-        { name: "Agentic Systems" },
-        { name: "RAG" },
-        { name: "Evals" },
-      ],
+      category: "Spoken",
+      items: ["Indonesian (Native)", "English (Fluent)"],
     },
   ],
   footer: {
     summary:
-      "Senior Software Engineer & Research Scientist. M.Sc., ITB. Based in Jakarta, Indonesia.",
-    copyright: "2026 Reza Pratama",
+      "Software Engineer at NTT Data. B.Sc. in Computer Science, Binus University. Based in Jakarta, Indonesia.",
+    copyright: "2026 Steven Jorgensen",
     updatedText: "Updated December 2026 — Jakarta, UTC+7",
     sections: [
       { label: "Overview", href: "#top" },
-      { label: "Research", href: "#research" },
+      { label: "Publications", href: "#publications" },
       { label: "Experience", href: "#experience" },
       { label: "Education", href: "#education" },
+      { label: "Credentials", href: "#credentials" },
       { label: "Stack", href: "#stack" },
     ],
   },

@@ -77,7 +77,7 @@ export function PublicationItem({ publication, index }: PublicationItemProps) {
               onClick={() => notify(publication.pdfToastMessage)}
               className="tactile scholar-link m-stone"
             >
-              PDF
+              {publication.pdfLabel ?? "PDF"}
             </a>
           ) : (
             <a
@@ -88,7 +88,7 @@ export function PublicationItem({ publication, index }: PublicationItemProps) {
               }}
               className="tactile scholar-link m-stone"
             >
-              PDF
+              {publication.pdfLabel ?? "PDF"}
             </a>
           )}
         </div>

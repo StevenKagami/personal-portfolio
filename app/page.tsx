@@ -10,6 +10,7 @@ export default function Home() {
     profile,
     publications,
     experience,
+    education,
     credentials,
     technicalStack,
     footer,
@@ -66,11 +67,11 @@ export default function Home() {
           </dl>
         </section>
 
-        {/* 2. Selected Research (ACM/arXiv numbered entries) */}
-        <section id="research" className="mt-11 section-anchor">
+        {/* 2. Publications (ACM/arXiv numbered entries) */}
+        <section id="publications" className="mt-11 section-anchor">
           <div className="pb-2.5 mb-5 border-b m-rule">
             <h2 className="m-display text-[18px] font-medium m-ink m-0">
-              Selected research
+              Publications
             </h2>
           </div>
 
@@ -140,37 +141,85 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 4. Education & Credentials */}
+        {/* 4. Education */}
         <section id="education" className="mt-12 section-anchor">
           <div className="pb-2.5 mb-5 border-b m-rule">
             <h2 className="m-display text-[18px] font-medium m-ink m-0">
-              Education &amp; credentials
+              Education
             </h2>
           </div>
 
-          <div className="flex flex-col gap-4">
-            {credentials.map((item) => (
+          <div className="flex flex-col gap-5">
+            {education.map((item) => (
               <div
-                key={`${item.title}-${item.period}`}
-                className="grid grid-cols-1 sm:grid-cols-[118px_minmax(0,1fr)] gap-0.5 sm:gap-5 items-baseline"
+                key={`${item.degree}-${item.period}`}
+                className="grid grid-cols-1 sm:grid-cols-[136px_minmax(0,1fr)] gap-0.5 sm:gap-4 items-baseline"
               >
                 <span className="m-mono text-xs m-stone whitespace-nowrap">
                   {item.period}
                 </span>
                 <div className="min-w-0">
                   <div className="text-[14px] font-medium m-ink">
-                    {item.title}
+                    {item.degree}
                   </div>
-                  <div className="text-[13px] m-stone mt-0.5">
-                    {item.subtitle}
+                  <div className="text-[13.5px] m-graphite mt-0.5">
+                    {item.institution}
                   </div>
+                  {item.details ? (
+                    <p className="text-[13px] leading-relaxed m-stone mt-1 mb-0">
+                      {item.details}
+                    </p>
+                  ) : null}
                 </div>
               </div>
             ))}
           </div>
         </section>
 
-        {/* 5. Technical Stack (2-Column Pill Matrix) */}
+        {/* 5. Credentials (Informative Typographic Ledger) */}
+        <section id="credentials" className="mt-12 section-anchor">
+          <div className="pb-2.5 mb-5 border-b m-rule">
+            <h2 className="m-display text-[18px] font-medium m-ink m-0">
+              Credentials
+            </h2>
+          </div>
+
+          <div className="flex flex-col gap-3">
+            {credentials.map((item) => (
+              <div
+                key={`${item.title}-${item.issuer}`}
+                className="grid grid-cols-1 sm:grid-cols-[136px_minmax(0,1fr)] gap-0.5 sm:gap-4 items-baseline"
+              >
+                <span className="text-[13px] m-stone whitespace-nowrap">
+                  {item.issuer}
+                </span>
+                <div className="min-w-0 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                  <span className="text-[14px] font-medium leading-snug m-ink">
+                    {item.url ? (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="tactile scholar-link m-signal"
+                      >
+                        {item.title}
+                      </a>
+                    ) : (
+                      item.title
+                    )}
+                  </span>
+                  {item.period ? (
+                    <span className="m-mono text-xs m-stone whitespace-nowrap shrink-0">
+                      {item.period}
+                    </span>
+                  ) : null}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 6. Technical Stack (2-Column Pill Matrix) */}
         <section id="stack" className="mt-12 section-anchor">
           <div className="pb-2.5 mb-5 border-b m-rule">
             <h2 className="m-display text-[18px] font-medium m-ink m-0">
@@ -186,27 +235,14 @@ export default function Home() {
               >
                 <span className="text-[13px] m-stone">{group.category}</span>
                 <div className="flex flex-wrap gap-1.5">
-                  {group.items.map((skill) =>
-                    skill.primary ? (
-                      <span
-                        key={skill.name}
-                        className="text-xs font-medium px-2 py-0.5 rounded-[5px]"
-                        style={{
-                          backgroundColor: "var(--m-chip-bg)",
-                          color: "var(--m-chip-fg)",
-                        }}
-                      >
-                        {skill.name}
-                      </span>
-                    ) : (
-                      <span
-                        key={skill.name}
-                        className="text-xs px-2 py-0.5 rounded-[5px] border m-rule m-graphite"
-                      >
-                        {skill.name}
-                      </span>
-                    ),
-                  )}
+                  {group.items.map((skill) => (
+                    <span
+                      key={skill}
+                      className="text-xs font-medium px-2 py-0.5 rounded-[5px] border stack-pill"
+                    >
+                      {skill}
+                    </span>
+                  ))}
                 </div>
               </div>
             ))}
