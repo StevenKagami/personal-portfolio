@@ -206,18 +206,22 @@ export const portfolioConfig: PortfolioConfig = {
     {
       title: "Foundational C# with Microsoft",
       issuer: "FreeCodeCamp",
+      url: "https://www.freecodecamp.org/certification/fcc974efb04-c1d8-453e-8f4f-1cc339bc1d14/foundational-c-sharp-with-microsoft",
     },
     {
       title: "Legacy JavaScript Algorithms and Data Structures",
       issuer: "FreeCodeCamp",
+      url: "https://www.freecodecamp.org/certification/fcc974efb04-c1d8-453e-8f4f-1cc339bc1d14/javascript-algorithms-and-data-structures",
     },
     {
       title: "Problem Solving (Intermediate)",
       issuer: "HackerRank",
+      url: "https://www.hackerrank.com/certificates/beaa1866b25c",
     },
     {
       title: "JavaScript (Intermediate)",
       issuer: "HackerRank",
+      url: "https://www.hackerrank.com/certificates/239ed1208a75",
     },
   ],
   technicalStack: [

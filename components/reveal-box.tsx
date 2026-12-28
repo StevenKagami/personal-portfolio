@@ -1,83 +1,67 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import type { ReactNode } from "react";
+import { DURATION, EASE_OUT } from "@/lib/motion";
 
 interface RevealBoxProps {
   id: string;
   open: boolean;
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
+/**
+ * Mid-flight interruptible disclosure drawer powered by Motion.
+ * Exits slightly faster than it enters, unmounts closed content cleanly,
+ * and falls back to opacity-only under prefers-reduced-motion.
+ */
 export function RevealBox({ id, open, children }: RevealBoxProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const hasMountedRef = useRef(false);
-  const listenerRef = useRef<((event: TransitionEvent) => void) | null>(null);
-
-  useLayoutEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-
-    if (!hasMountedRef.current) {
-      hasMountedRef.current = true;
-      el.setAttribute("data-open", open ? "true" : "false");
-      el.style.height = open ? "auto" : "0px";
-      return;
-    }
-
-    if (listenerRef.current) {
-      el.removeEventListener("transitionend", listenerRef.current);
-      listenerRef.current = null;
-    }
-
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReducedMotion) {
-      el.setAttribute("data-open", open ? "true" : "false");
-      el.style.height = open ? "auto" : "0px";
-      return;
-    }
-
-    const liveHeight = el.getBoundingClientRect().height;
-
-    if (open) {
-      el.style.height = `${liveHeight}px`;
-      void el.offsetHeight;
-      el.setAttribute("data-open", "true");
-      el.style.height = `${el.scrollHeight}px`;
-
-      const onEnd = (event: TransitionEvent) => {
-        if (
-          event.propertyName === "height" &&
-          el.getAttribute("data-open") === "true"
-        ) {
-          el.style.height = "auto";
-          el.removeEventListener("transitionend", onEnd);
-          listenerRef.current = null;
-        }
-      };
-
-      listenerRef.current = onEnd;
-      el.addEventListener("transitionend", onEnd);
-    } else {
-      el.style.height = `${liveHeight}px`;
-      void el.offsetHeight;
-      el.setAttribute("data-open", "false");
-      el.style.height = "0px";
-    }
-
-    return () => {
-      if (listenerRef.current) {
-        el.removeEventListener("transitionend", listenerRef.current);
-        listenerRef.current = null;
-      }
-    };
-  }, [open]);
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div id={id} ref={containerRef} className="reveal-box" data-open="false">
-      {children}
-    </div>
+    <AnimatePresence initial={false}>
+      {open ? (
+        <motion.div
+          id={id}
+          key="reveal-content"
+          initial={
+            shouldReduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }
+          }
+          animate={
+            shouldReduceMotion
+              ? {
+                  opacity: 1,
+                  transition: { duration: 0.12, ease: EASE_OUT },
+                }
+              : {
+                  height: "auto",
+                  opacity: 1,
+                  transition: {
+                    height: { duration: DURATION.enter, ease: EASE_OUT },
+                    opacity: { duration: DURATION.ui, ease: EASE_OUT },
+                  },
+                }
+          }
+          exit={
+            shouldReduceMotion
+              ? {
+                  opacity: 0,
+                  transition: { duration: 0.1, ease: EASE_OUT },
+                }
+              : {
+                  height: 0,
+                  opacity: 0,
+                  transition: {
+                    height: { duration: DURATION.ui, ease: EASE_OUT },
+                    opacity: { duration: DURATION.fast, ease: EASE_OUT },
+                  },
+                }
+          }
+          style={{ overflow: "hidden" }}
+        >
+          <div className="flow-root">{children}</div>
+        </motion.div>
+      ) : null}
+    </AnimatePresence>
   );
 }
