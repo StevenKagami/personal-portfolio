@@ -1,26 +1,250 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ========================================================================
+   Scoped Design System
+   v3 Technical Monograph base + v4 Experience Timeline & Technical Stack
+   ======================================================================== */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: #0e1116;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.monograph {
+  --font-display: "Charter", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  font-family: var(--font-body);
+  background-color: var(--m-paper);
+  color: var(--m-ink);
+  transition:
+    background-color 180ms var(--ease-out),
+    color 180ms var(--ease-out);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Core 6-Color Palette — Light (Archival Paper + Prussian Ink) */
+.monograph[data-theme="light"] {
+  --m-paper: #ffffff;
+  --m-tint: #f8f9fa;
+  --m-hover: #f2f4f6;
+  --m-ink: #0e1116;
+  --m-graphite: #424a53;
+  --m-stone: #6e7781;
+  --m-faint: #9ca3af;
+  --m-rule: #e6e8eb;
+  --m-rule-strong: #cfd4da;
+  --m-signal: #0f4c81;
+  --m-chip-bg: #0e1116;
+  --m-chip-fg: #ffffff;
+}
+
+/* Core 6-Color Palette — Dark (Obsidian Sheet + Pale Blueprint) */
+.monograph[data-theme="dark"] {
+  --m-paper: #0d1014;
+  --m-tint: #141920;
+  --m-hover: #1b222c;
+  --m-ink: #eceff4;
+  --m-graphite: #a6b0bc;
+  --m-stone: #7a8591;
+  --m-faint: #525d69;
+  --m-rule: #21262d;
+  --m-rule-strong: #343c46;
+  --m-signal: #7cb3e8;
+  --m-chip-bg: #eceff4;
+  --m-chip-fg: #0d1014;
+}
+
+.m-display {
+  font-family: var(--font-display);
+}
+
+.m-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.m-ink {
+  color: var(--m-ink);
+}
+
+.m-graphite {
+  color: var(--m-graphite);
+}
+
+.m-stone {
+  color: var(--m-stone);
+}
+
+.m-signal {
+  color: var(--m-signal);
+}
+
+.m-rule {
+  border-color: var(--m-rule);
+}
+
+.m-tint {
+  background-color: var(--m-tint);
+}
+
+.safe-wrap {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.monograph button {
+  cursor: pointer;
+}
+
+.monograph button:focus-visible,
+.monograph a:focus-visible {
+  outline: 2px solid var(--m-signal);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Tactile press feedback (140ms ease-out, scale 0.97) */
+.tactile {
+  transition:
+    color 140ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease,
+    transform 140ms var(--ease-out);
+}
+
+.tactile:active {
+  transform: scale(0.97);
+}
+
+/* Touch-friendly 44x44px hit targets on coarse pointers */
+.icon-hit {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+@media (pointer: coarse) {
+  .icon-hit::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* v4 Surgical Hairline Experience Timeline */
+.timeline {
+  position: relative;
+  padding-left: 19px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 9px;
+  bottom: 8px;
+  width: 1px;
+  background-color: var(--m-rule);
+}
+
+.tl-item {
+  position: relative;
+}
+
+.tl-dot {
+  position: absolute;
+  left: -19px;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: var(--m-paper);
+  border: 1.5px solid var(--m-faint);
+}
+
+.tl-dot[data-current="true"] {
+  background-color: var(--m-ink);
+  border-color: var(--m-ink);
+}
+
+/* Mid-flight interruptible measured-height drawer */
+.reveal-box {
+  overflow: hidden;
+  height: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    height 200ms var(--ease-out),
+    opacity 170ms var(--ease-out),
+    visibility 200ms var(--ease-out);
+}
+
+.reveal-box[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Quiet Sonner-style copy toast (220ms ease) */
+.copy-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 7px;
+  background-color: var(--m-chip-bg);
+  color: var(--m-chip-fg);
+  font-size: 13px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px) scale(0.97);
+  pointer-events: none;
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease,
+    visibility 220ms ease;
+}
+
+.copy-toast[data-show="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scholar-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .subtle-btn:hover {
+    color: var(--m-ink);
+    background-color: var(--m-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tactile:active {
+    transform: none;
+  }
+
+  .reveal-box {
+    transition: opacity 110ms ease;
+  }
+
+  .copy-toast,
+  .copy-toast[data-show="true"] {
+    transform: none;
+  }
 }
