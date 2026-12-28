@@ -247,7 +247,7 @@ export const portfolioConfig: PortfolioConfig = {
   ],
   footer: {
     summary:
-      "Software Engineer at NTT Data. B.Sc. in Computer Science, Binus University. Based in Jakarta, Indonesia.",
+      "Software Engineer at NTT Data. B.Sc. in Computer Science, Binus University.",
     updatedText: "Updated December 2026 — Jakarta, UTC+7",
     sections: [
       { label: "Overview", href: "#top" },
