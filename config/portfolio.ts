@@ -86,7 +86,6 @@ export interface PortfolioConfig {
   technicalStack: TechStackGroup[];
   footer: {
     summary: string;
-    copyright: string;
     updatedText: string;
     sections: FooterNavItem[];
   };
@@ -249,7 +248,6 @@ export const portfolioConfig: PortfolioConfig = {
   footer: {
     summary:
       "Software Engineer at NTT Data. B.Sc. in Computer Science, Binus University. Based in Jakarta, Indonesia.",
-    copyright: "2026 Steven Jorgensen",
     updatedText: "Updated December 2026 — Jakarta, UTC+7",
     sections: [
       { label: "Overview", href: "#top" },

@@ -16,7 +16,6 @@ interface PortfolioFooterProps {
   socialLinks: SocialLink[];
   footer: {
     summary: string;
-    copyright: string;
     updatedText: string;
     sections: FooterNavItem[];
   };
@@ -55,9 +54,6 @@ export function PortfolioFooter({
             </a>
             <p className="text-[13.5px] leading-[1.6] m-graphite mt-2.5 mb-0 max-w-[30ch]">
               {footer.summary}
-            </p>
-            <p className="text-xs m-stone mt-5 mb-0">
-              &copy; {footer.copyright}
             </p>
           </div>
 
