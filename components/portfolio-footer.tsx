@@ -27,7 +27,7 @@ export function PortfolioFooter({
   socialLinks,
   footer,
 }: PortfolioFooterProps) {
-  const { notify, copyText } = usePortfolio();
+  const { notify } = usePortfolio();
 
   return (
     <footer className="border-t m-rule m-paper theme-surface">
@@ -70,20 +70,15 @@ export function PortfolioFooter({
               aria-label="Contact and profiles"
               className="flex flex-col items-start gap-2.5 text-[13.5px] leading-snug"
             >
-              <button
-                type="button"
-                onClick={() => copyText(email, `Copied ${email}`)}
-                className="tactile footer-link text-left"
-              >
+              <a href={`mailto:${email}`} className="tactile footer-link">
                 Email
-              </button>
+              </a>
 
               {cv.href ? (
                 <a
                   href={cv.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => notify(cv.toastMessage)}
                   className="tactile footer-link"
                 >
                   CV

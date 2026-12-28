@@ -122,6 +122,22 @@ body {
   color: var(--m-graphite);
 }
 
+.cv-link {
+  color: var(--m-signal);
+  text-decoration: underline;
+  text-decoration-color: var(--m-rule-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition:
+    color 140ms ease,
+    text-decoration-color 140ms ease,
+    transform 140ms var(--ease-out);
+}
+
+.cv-link:active {
+  transform: scale(0.97);
+}
+
 .stack-pill {
   background-color: var(--m-tint);
   border-color: var(--m-rule-strong);
@@ -273,10 +289,15 @@ body {
   .footer-link:hover {
     color: var(--m-ink);
   }
+
+  .cv-link:hover {
+    text-decoration-color: var(--m-signal);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tactile:active {
+  .tactile:active,
+  .cv-link:active {
     transform: none;
   }
 

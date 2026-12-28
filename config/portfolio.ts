@@ -66,6 +66,7 @@ export interface PortfolioConfig {
     shortName: string;
     fullName: string;
     initials: string;
+    avatar?: string;
     role: string;
     location: string;
     email: string;
@@ -101,36 +102,33 @@ export const portfolioConfig: PortfolioConfig = {
     shortName: "S. Jorgensen",
     fullName: "Steven Jorgensen",
     initials: "SJ",
+    avatar: "/avatar.webp",
     role: "Software Engineer",
     location: "Jakarta, Indonesia",
     email: "stevenjorgensen10@yahoo.com",
-    bio: "Software Engineer with a Computer Science foundation in software engineering and machine learning. Experienced in full-stack development and system architecture, delivering clean, scalable, and maintainable web applications with TypeScript, Python, Node.js, and PostgreSQL.",
+    bio: "Software Engineer building full-stack applications and scalable backend architecture, grounded in computer science and applied machine learning. I turn complex technical bottlenecks into clean, maintainable systems with TypeScript, Python, Node.js, and PostgreSQL, continuously mastering emerging technologies to engineer reliable software at scale.",
     cv: {
-      label: "CV (PDF)",
-      // Place your CV PDF in /public/cv.pdf and set href: "/cv.pdf"
-      href: undefined,
-      toastMessage: "Downloading CV (PDF)",
+      label: "Curriculum Vitae",
+      href: "/steven-jorgensen-cv.pdf",
+      toastMessage: "Opening Curriculum Vitae (PDF)",
     },
     socialLinks: [
       {
         label: "GitHub",
         icon: "github",
-        // Add your GitHub profile URL here
-        href: undefined,
+        href: "https://github.com/StevenKagami",
         toastMessage: "Opening GitHub",
       },
       {
         label: "Scholar",
         icon: "scholar",
-        // Add your Google Scholar profile URL here
-        href: undefined,
+        href: "https://scholar.google.com/citations?user=DEitkyQAAAAJ&hl=en",
         toastMessage: "Opening Google Scholar",
       },
       {
         label: "LinkedIn",
         icon: "linkedin",
-        // Add your LinkedIn profile URL here
-        href: undefined,
+        href: "https://www.linkedin.com/in/stevenfarreliojorgensen",
         toastMessage: "Opening LinkedIn",
       },
     ],
@@ -180,16 +178,17 @@ export const portfolioConfig: PortfolioConfig = {
       organization: "NTT Data (Jakarta, Indonesia)",
       period: "Feb 2026 — Present",
       current: true,
-      // Add project highlights here as your work at NTT Data progresses
+      highlights: [
+        "Building enterprise software solutions and deepening hands-on experience across production engineering and system architecture.",
+      ],
     },
     {
       role: "Full-Stack Developer Intern",
       organization: "Pro Sistimika Automasi (PROSIA), Indonesia",
       period: "Feb 2024 — Feb 2025",
       highlights: [
-        "Developed and maintained responsive React.js frontend interfaces and Node.js backend RESTful APIs in coordination with system analysts, developers, and stakeholders.",
-        "Managed and optimized PostgreSQL databases across schema design, queries, and indexing, and implemented data synchronization and migration between the legacy system and E-SKA V2.",
-        "Conducted unit and integration testing, debugging, and ongoing application monitoring to maintain system reliability and performance.",
+        "Engineered full-stack features across React.js frontends and Node.js RESTful services from stakeholder requirements through release, including data synchronization and migration from the legacy system to E-SKA V2.",
+        "Designed and optimized PostgreSQL schemas, queries, and indexing while maintaining reliability through unit and integration testing, debugging, and ongoing production monitoring.",
       ],
     },
   ],
@@ -224,7 +223,7 @@ export const portfolioConfig: PortfolioConfig = {
   technicalStack: [
     {
       category: "Languages",
-      items: ["TypeScript", "Python", "C++", "C", "Java", "LaTeX"],
+      items: ["TypeScript", "Python", "C++", "C", "Java", "SQL", "LaTeX"],
     },
     {
       category: "Frameworks",

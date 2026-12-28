@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { HeroLinks } from "@/components/hero-links";
 import { PortfolioFooter } from "@/components/portfolio-footer";
 import { PortfolioHeader } from "@/components/portfolio-header";
@@ -25,11 +26,23 @@ export default function Home() {
       <main className="flex-1 w-full max-w-[660px] mx-auto px-5 pt-11 pb-20 sm:pt-14">
         {/* 1. Hero & Reviewer Front-Matter */}
         <section>
-          <div className="flex items-start gap-5">
-            <div className="w-[68px] h-[68px] sm:w-[74px] sm:h-[74px] rounded-full border m-rule m-tint flex items-center justify-center shrink-0 select-none">
-              <span className="m-display text-xl font-medium m-ink">
-                {profile.initials}
-              </span>
+          <div className="flex items-start gap-5 sm:gap-6">
+            <div className="w-[88px] h-[88px] sm:w-[104px] sm:h-[104px] rounded-full border m-rule m-tint overflow-hidden flex items-center justify-center shrink-0 select-none">
+              {profile.avatar ? (
+                <Image
+                  src={profile.avatar}
+                  alt={profile.fullName}
+                  width={104}
+                  height={104}
+                  sizes="(min-width: 640px) 104px, 88px"
+                  preload
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <span className="m-display text-2xl font-medium m-ink">
+                  {profile.initials}
+                </span>
+              )}
             </div>
 
             <div className="min-w-0 flex-1">

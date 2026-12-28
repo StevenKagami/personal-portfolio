@@ -10,7 +10,7 @@ interface HeroLinksProps {
 }
 
 export function HeroLinks({ socialLinks, email }: HeroLinksProps) {
-  const { notify, copyText } = usePortfolio();
+  const { notify } = usePortfolio();
 
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-3 text-xs">
@@ -43,14 +43,13 @@ export function HeroLinks({ socialLinks, email }: HeroLinksProps) {
         ),
       )}
 
-      <button
-        type="button"
-        onClick={() => copyText(email, `Copied ${email}`)}
+      <a
+        href={`mailto:${email}`}
         className="tactile scholar-link m-signal inline-flex items-center gap-1.5"
       >
         <MailIcon className="w-3.5 h-3.5" />
         {email}
-      </button>
+      </a>
     </div>
   );
 }
