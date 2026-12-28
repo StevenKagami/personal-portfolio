@@ -1,4 +1,5 @@
 import { HeroLinks } from "@/components/hero-links";
+import { PortfolioFooter } from "@/components/portfolio-footer";
 import { PortfolioHeader } from "@/components/portfolio-header";
 import { PortfolioProvider } from "@/components/portfolio-provider";
 import { PublicationItem } from "@/components/publication-item";
@@ -66,7 +67,7 @@ export default function Home() {
         </section>
 
         {/* 2. Selected Research (ACM/arXiv numbered entries) */}
-        <section className="mt-11">
+        <section id="research" className="mt-11 section-anchor">
           <div className="pb-2.5 mb-5 border-b m-rule">
             <h2 className="m-display text-[18px] font-medium m-ink m-0">
               Selected research
@@ -85,7 +86,7 @@ export default function Home() {
         </section>
 
         {/* 3. Experience (Hairline Vertical Timeline) */}
-        <section className="mt-12">
+        <section id="experience" className="mt-12 section-anchor">
           <div className="pb-2.5 mb-6 border-b m-rule">
             <h2 className="m-display text-[18px] font-medium m-ink m-0">
               Experience
@@ -140,7 +141,7 @@ export default function Home() {
         </section>
 
         {/* 4. Education & Credentials */}
-        <section className="mt-12">
+        <section id="education" className="mt-12 section-anchor">
           <div className="pb-2.5 mb-5 border-b m-rule">
             <h2 className="m-display text-[18px] font-medium m-ink m-0">
               Education &amp; credentials
@@ -170,7 +171,7 @@ export default function Home() {
         </section>
 
         {/* 5. Technical Stack (2-Column Pill Matrix) */}
-        <section className="mt-12">
+        <section id="stack" className="mt-12 section-anchor">
           <div className="pb-2.5 mb-5 border-b m-rule">
             <h2 className="m-display text-[18px] font-medium m-ink m-0">
               Technical stack
@@ -213,13 +214,14 @@ export default function Home() {
         </section>
       </main>
 
-      {/* Minimal Footer */}
-      <footer className="border-t m-rule">
-        <div className="max-w-[660px] mx-auto px-5 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs m-stone">
-          <span>&copy; {footer.copyright}</span>
-          <span className="m-mono">{footer.updatedText}</span>
-        </div>
-      </footer>
+      {/* Editorial 3-Column Footer */}
+      <PortfolioFooter
+        fullName={profile.fullName}
+        email={profile.email}
+        cv={profile.cv}
+        socialLinks={profile.socialLinks}
+        footer={footer}
+      />
     </PortfolioProvider>
   );
 }

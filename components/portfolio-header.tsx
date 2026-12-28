@@ -16,10 +16,7 @@ export function PortfolioHeader({ shortName, cv }: PortfolioHeaderProps) {
   const { theme, toggleTheme, notify } = usePortfolio();
 
   return (
-    <header
-      className="sticky top-0 z-20 border-b m-rule"
-      style={{ backgroundColor: "var(--m-paper)" }}
-    >
+    <header className="sticky top-0 z-20 border-b m-rule m-paper theme-surface">
       <div className="max-w-[660px] mx-auto px-5 h-14 flex items-center justify-between gap-4">
         <span className="m-display text-[15px] font-medium m-ink tracking-[-0.01em] select-none">
           {shortName}

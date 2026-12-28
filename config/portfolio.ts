@@ -48,6 +48,11 @@ export interface TechStackGroup {
   items: TechSkill[];
 }
 
+export interface FooterNavItem {
+  label: string;
+  href: string;
+}
+
 export interface PortfolioConfig {
   meta: {
     title: string;
@@ -74,8 +79,10 @@ export interface PortfolioConfig {
   credentials: CredentialItem[];
   technicalStack: TechStackGroup[];
   footer: {
+    summary: string;
     copyright: string;
     updatedText: string;
+    sections: FooterNavItem[];
   };
 }
 
@@ -316,7 +323,16 @@ export const portfolioConfig: PortfolioConfig = {
     },
   ],
   footer: {
+    summary:
+      "Senior Software Engineer & Research Scientist. M.Sc., ITB. Based in Jakarta, Indonesia.",
     copyright: "2026 Reza Pratama",
     updatedText: "Updated December 2026 — Jakarta, UTC+7",
+    sections: [
+      { label: "Overview", href: "#top" },
+      { label: "Research", href: "#research" },
+      { label: "Experience", href: "#experience" },
+      { label: "Education", href: "#education" },
+      { label: "Stack", href: "#stack" },
+    ],
   },
 };

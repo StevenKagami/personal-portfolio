@@ -89,7 +89,7 @@ export function PortfolioProvider({
   return (
     <PortfolioContext.Provider value={value}>
       <div
-        id="page"
+        id="top"
         className="monograph min-h-screen flex flex-col"
         data-theme={theme}
       >
