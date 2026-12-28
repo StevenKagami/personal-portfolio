@@ -135,7 +135,7 @@ export const portfolioConfig: PortfolioConfig = {
     frontMatter: [
       {
         label: "Specialization",
-        value: "Full-stack development, system architecture, applied ML",
+        value: "Full-stack development, system architecture, applied machine learning",
       },
       {
         label: "Core languages",
